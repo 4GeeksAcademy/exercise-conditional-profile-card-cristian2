@@ -95,4 +95,34 @@ window.onload = function() {
       render(Object.assign(window.variables, values)); // render again the card with new values
     });
   });
+
+  document.querySelector(".profile").addEventListener("input", function() {
+    let profileImg = document.querySelector(".profile").value;
+    window.variables.avatarURL =
+      profileImg || "https://randomuser.me/api/portraits/women/42.jpg";
+    render(window.variables);
+  });
+
+  document.querySelector(".background").addEventListener("input", function() {
+    let backgroundImg = document.querySelector(".background").value;
+    window.variables.background =
+      backgroundImg ||
+      "https://images.unsplash.com/photo-1511974035430-5de47d3b95da";
+    render(window.variables);
+  });
+
+  document
+    .querySelector(".backgroundPage")
+    .addEventListener("input", function() {
+      let backgroundPageImg = document.querySelector(".backgroundPage").value;
+      let body = document.querySelector("body");
+      body.style = `
+      background-image: url('${backgroundPageImg || ""}');
+      background-size: cover;
+      background-repeat: no-repeat;
+    `;
+    });
+
+  let filters = document.querySelector(".filters");
+  filters.style = "background-color: rgba(255,255,255,0.5);";
 };
