@@ -31,26 +31,46 @@ function render(variables = {}) {
 
   // HTML principal
   document.querySelector("#widget_content").innerHTML = `
-    <div class="widget">
-      ${cover}
-      <img src="${variables.avatarURL}" class="photo" />
-      <h1>${variables.name ? variables.name : "Pepe"} ${variables.lastName ||
-    "Gutierrez"}</h1>
-      <h2>${variables.role ? variables.role : "Web Developer"}</h2>
-      <h3>${variables.city ? variables.city : "Miami"}, ${variables.country ||
-    "USA"}</h3>
-      <ul class="${variables.socialMediaPosition}">
-       ${`<li><a href="https://twitter.com/${variables.twitter ||
-         "4GeeksAcademy"}"><i class="fab fa-twitter"></i></a></li>`}
-       ${`<li><a href="https://github.com/${variables.github ||
-         "4GeeksAcademy"}"><i class="fab fa-github"></i></a></li>`}
-       ${`<li><a href="https://linkedin.com/in/${variables.linkedin ||
-         "4GeeksAcademy"}"><i class="fab fa-linkedin"></i></a></li>`}
-       ${`<li><a href="https://instagram.com/${variables.instagram ||
-         "4GeeksAcademy"}"><i class="fab fa-instagram"></i></a></li>`}
+  <div class="card shadow-lg text-center border-0">
+    ${cover}
+    <div class="card-body">
+      <img src="${
+        variables.avatarURL
+      }" class="rounded-circle img-thumbnail mb-3" width="150" />
+      <h1 class="h4">${variables.name || "Pepe"} ${variables.lastName ||
+    "Gutiérrez"}</h1>
+      <h2 class="h6 text-muted">${variables.role || "Web Developer"}</h2>
+      <h3 class="text-secondary">${variables.city ||
+        "Miami"}, ${variables.country || "USA"}</h3>
+      <ul class="list-inline mt-3 ${variables.socialMediaPosition}">
+        <li class="list-inline-item">
+          <a href="https://twitter.com/${variables.twitter ||
+            "4GeeksAcademy"}" class="text-decoration-none">
+            <i class="fab fa-twitter fa-lg"></i>
+          </a>
+        </li>
+        <li class="list-inline-item">
+          <a href="https://github.com/${variables.github ||
+            "4GeeksAcademy"}" class="text-decoration-none">
+            <i class="fab fa-github fa-lg"></i>
+          </a>
+        </li>
+        <li class="list-inline-item">
+          <a href="https://linkedin.com/in/${variables.linkedin ||
+            "4GeeksAcademy"}" class="text-decoration-none">
+            <i class="fab fa-linkedin fa-lg"></i>
+          </a>
+        </li>
+        <li class="list-inline-item">
+          <a href="https://instagram.com/${variables.instagram ||
+            "4GeeksAcademy"}" class="text-decoration-none">
+            <i class="fab fa-instagram fa-lg"></i>
+          </a>
+        </li>
       </ul>
     </div>
-  `;
+  </div>
+`;
 }
 
 /**
@@ -77,6 +97,7 @@ window.onload = function() {
     country: null,
     city: null
   };
+
   render(window.variables); // render the card for the first time
 
   document.querySelectorAll(".picker").forEach(function(elm) {
@@ -117,10 +138,10 @@ window.onload = function() {
       let backgroundPageImg = document.querySelector(".backgroundPage").value;
       let body = document.querySelector("body");
       body.style = `
-      background-image: url('${backgroundPageImg || ""}');
-      background-size: cover;
-      background-repeat: no-repeat;
-    `;
+        background-image: url('${backgroundPageImg || ""}');
+        background-size: cover;
+        background-repeat: no-repeat;
+      `;
     });
 
   let filters = document.querySelector(".filters");
